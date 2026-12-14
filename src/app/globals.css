@@ -9,179 +9,190 @@
   --background-color: #f4f4f4;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   color: var(--text-color);
   background: var(--background-color);
 }
 
-.navbar {
-  display: flex;
-  justify-content: flex-start;
-  width: 100%;
-  margin-top: 1.5rem;
+main {
+  --portrait-size: min(58vw, 27svh, 225px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  /* Keep the first scroll possible even when the whole page fits on screen. */
+  min-height: calc(100dvh + 4rem);
+  /* Keep the portrait near the top even on tall mobile screens. */
+  padding-top: calc(25px + clamp(1.25rem, 41.5svh - var(--portrait-size) - clamp(6.5rem, 18vw, 8.5rem), 6.5rem));
 }
 
-.navbar p {
-  margin-right: 3rem;
-  font-size: 1.25rem;
-  opacity: 0.8;
-  transition: 0.3s;
+header {
+  gap: 2rem;
 }
 
-.navbar svg {
-  margin-bottom: 0.5rem;
-  margin-left: 0.25rem;
+/* Share the space below the banner so the prompt never pushes the bio down. */
+.scroll-prompt, .content {
+  grid-area: 2 / 1;
 }
 
-.navbar p:hover {
-  color: var(--hover-color);
-  opacity: 1;
-  transition: 0.3s;
+.scroll-prompt {
+  position: sticky;
+  bottom: 1.5rem;
+  place-self: end center;
+  font-size: 0.875rem;
+  font-weight: 300;
+  opacity: 0.75;
 }
 
-.navbar a:hover {
-  text-decoration: none;
+.scroll-prompt[data-at-top="false"] {
+  opacity: 0;
+  visibility: hidden;
 }
 
-p {
-  font-weight: 300
+@media (scripting: none) {
+  .scroll-prompt {
+    display: none;
+  }
 }
 
-h1 {
+@media (scripting: enabled) {
+  .scroll-prompt[data-at-top="true"] + .content {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .scroll-prompt, .content {
+    transition: opacity 0.25s, visibility 0.25s, transform 0.3s;
+  }
+}
+
+h1, h2 {
   margin-bottom: 0.5rem;
   color: var(--header-color);
 }
 
+h1 {
+  font-size: clamp(2.25rem, 11vw, 4.5rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  line-height: 1.25;
+}
+
+p {
+  font-weight: 300;
+}
+
+.role {
+  font-size: clamp(1.25rem, 5vw, 1.875rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
 .portrait {
-  margin-left: 3rem;
+  width: var(--portrait-size);
+  height: auto;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 8px white solid;
 }
 
-.banner, .header {
-  height: 100vh;
-  min-height: 500px;
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem min(5vw, 3rem);
+  margin-top: 1.5rem;
+  font-size: clamp(0.875rem, 4.2vw, 1.25rem);
+  font-weight: 300;
 }
 
-.fadeOut {
-  opacity:0;
-  transition: 0.25s
-
-}
-.fadeIn {
-  opacity:0.7;
-  transition: 0.25s;
+.navbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  opacity: 0.8;
+  transition: opacity 0.2s, color 0.2s;
 }
 
-.buffer {
-  width: 72rem;
+.navbar svg {
+  width: 1em;
+  height: 1em;
 }
 
-#about {
-  width: auto;
+.navbar a:hover {
+  color: var(--hover-color);
+  opacity: 1;
 }
 
 .content {
-  margin-bottom: 8rem;
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.content p + p {
+  margin-top: 0.5rem;
 }
 
 .content a {
-  text-decoration: none;
   border-bottom: 2px dotted var(--text-color);
-  transition: 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
 
 .content a:hover {
-  text-decoration: none;
   color: var(--hover-color);
-  border-bottom: 0;
-  transition: 0.2s;
+  border-color: transparent;
 }
 
-.shiftdown {
-  margin-top: 2rem;
-  transition: 0.3s;
-}
-
-.shiftup {
-  margin-top: -7rem;
-  transition: 0.3s;
-}
-
-@media (max-width: 992px) {
-  .banner {
-    flex-direction: column;
-    justify-content: flex-start;
-    text-align: center;
-    margin-top: 1rem;
-    min-height: 550px;
+@media (max-height: 550px) and (max-width: 1023px) {
+  main {
+    padding-top: max(1rem, 50svh - var(--portrait-size) - 4.25rem);
   }
 
-  .portrait {
-    height: 225px;
-    width: 225px;
-  }
-
-  .fadeIn {
-    opacity:0.7;
-    transition: 0.3s;
-    flex: auto;
-  }
-
-  .portrait {
-    margin-top: 1rem;
-    margin-left: 0;
-    margin-bottom: 3rem;
+  header {
+    gap: 1rem;
   }
 
   h1 {
-    margin-bottom: 1.5rem;
+    font-size: min(11vw, 9svh);
+  }
+
+  .role {
+    font-size: clamp(1rem, 5svh, 1.25rem);
   }
 
   .navbar {
-    justify-content: center;
+    margin-top: 0.75rem;
+    font-size: 1rem;
   }
 
-  .shiftup {
-    margin-top: -2rem;
-    transition: 0.3s;
+  .scroll-prompt {
+    bottom: 0.75rem;
   }
 }
 
-@media (max-width: 767px) {
-  .banner {
-    min-height: 600px;
+@media (min-width: 1024px) {
+  main {
+    --portrait-size: min(26vw, 55svh, 325px);
+    padding-top: max(1.25rem, 50svh - var(--portrait-size) / 2 - 3rem);
   }
-  
+
   h1 {
-    font-size: 4rem;
-    line-height: 5rem;
+    font-size: min(7.25vw, 6rem);
+  }
+
+  .role {
+    font-size: min(2.55vw, 2.125rem);
   }
 
   .navbar {
-    display: flex;
-    flex-direction: column;
     justify-content: flex-start;
-  }
-
-  .navbar p {
-    margin-right: 0;
-  }
-
-  .shiftup {
-    margin-top: -3rem;
-    transition: 0.3s;
-  }
-
-  .content {
-    text-align: center;
-  }
-
-  .content p {
-    margin-bottom: 1.25rem;
   }
 }
